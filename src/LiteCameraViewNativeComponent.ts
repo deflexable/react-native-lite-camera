@@ -7,10 +7,6 @@ import {
   type ViewProps,
 } from 'react-native';
 
-export type CameraFacing = 'back' | 'front';
-
-export type CameraFlash = 'off' | 'on' | 'auto';
-
 export type CameraReadyEvent = {
   cameraId: string;
 };
@@ -28,8 +24,9 @@ export type CameraErrorEvent = {
 };
 
 export interface NativeProps extends ViewProps {
-  facing?: CodegenTypes.WithDefault<CameraFacing, 'back'>;
-  flash?: CodegenTypes.WithDefault<CameraFlash, 'off'>;
+  active?: CodegenTypes.WithDefault<boolean, true>;
+  facing?: CodegenTypes.WithDefault<'back' | 'front', 'back'>;
+  flash?: CodegenTypes.WithDefault<'off' | 'on' | 'auto', 'off'>;
 
   jpegQuality?: CodegenTypes.WithDefault<CodegenTypes.Float, 95>;
 
@@ -50,8 +47,6 @@ export const Commands = codegenNativeCommands<NativeCommands>({
   supportedCommands: ['takePicture'],
 });
 
-const NativeCameraView = codegenNativeComponent<NativeProps>(
+export default codegenNativeComponent<NativeProps>(
   'LiteCameraView'
 ) as HostComponent<NativeProps>;
-
-export default NativeCameraView;

@@ -30,7 +30,7 @@ class LiteCameraViewManager : SimpleViewManager<LiteCameraView>(),
       return LiteCameraView(context)
     }
 
-    @ReactProp(name = "facing")
+    @ReactProp(name = "active")
     override fun setActive(
         view: LiteCameraView,
         active: Boolean
@@ -42,28 +42,28 @@ class LiteCameraViewManager : SimpleViewManager<LiteCameraView>(),
     @ReactProp(name = "facing")
     override fun setFacing(
         view: LiteCameraView,
-        facing: String
+        facing: String?
     ) {
 
-        view.setFacing(facing)
+        view.setFacing(facing ?: "back")
     }
 
     @ReactProp(name = "flash")
     override fun setFlash(
         view: LiteCameraView,
-        flash: String
+        flash: String?
     ) {
 
-        view.setFlash(flash)
+        view.setFlash(flash ?: "off")
     }
 
     @ReactProp(name = "jpegQuality")
     override fun setJpegQuality(
         view: LiteCameraView,
-        quality: Int
+        value: Float
     ) {
 
-        view.setJpegQuality(quality)
+        view.setJpegQuality(value.toInt())
     }
 
     companion object {
