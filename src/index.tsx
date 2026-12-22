@@ -1,1 +1,1 @@
-export { LiteCameraView } from './LiteCameraView';
+export { LiteCameraView, ensurePermission } from './LiteCameraView';
