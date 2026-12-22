@@ -69,10 +69,10 @@ return (
 
 ## TODO
 
-✅ Support Android
-🛑 Support iOS
-✅ Add feature for taking picture
-🛑 Add feature for taking video
+- ✅ Support Android
+- 🛑 Support iOS
+- ✅ Add feature for taking picture
+- 🛑 Add feature for taking video
 
 ## Contributing
 
