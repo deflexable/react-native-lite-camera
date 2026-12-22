@@ -37,6 +37,8 @@ class CameraController(
 
     private var flashMode = ImageCapture.FLASH_MODE_OFF
 
+    private var captureMode = ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY
+
     private var jpegQuality = 95
 
     private var isActive = true
@@ -198,24 +200,32 @@ class CameraController(
         }
     }
 
+    @androidx.annotation.OptIn(androidx.camera.core.ExperimentalZeroShutterLag::class)
     private fun createImageCapture(): ImageCapture {
 
         return ImageCapture.Builder()
-
-            .setCaptureMode(
-                ImageCapture.CAPTURE_MODE_MAXIMIZE_QUALITY
-            )
-
+            .setCaptureMode(captureMode)
             .setJpegQuality(jpegQuality)
-
             .setFlashMode(flashMode)
-
             .setTargetRotation(
                 previewView.display?.rotation
                     ?: Surface.ROTATION_0
             )
-
             .build()
+    }
+
+    @androidx.annotation.OptIn(androidx.camera.core.ExperimentalZeroShutterLag::class)
+    fun setCaptureMode(mode: String) {
+        val newMode = when (mode) {
+            "quality" -> ImageCapture.CAPTURE_MODE_MAXIMIZE_QUALITY
+            "zero-lag" -> ImageCapture.CAPTURE_MODE_ZERO_SHUTTER_LAG
+            else -> ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY
+        }
+
+        if (captureMode == newMode) return
+
+        captureMode = newMode
+        rebind()
     }
 
     fun setActive(active: Boolean) {
@@ -252,13 +262,10 @@ class CameraController(
     fun setFlash(mode: String) {
 
         flashMode = when (mode) {
-
             "on" ->
                 ImageCapture.FLASH_MODE_ON
-
             "auto" ->
                 ImageCapture.FLASH_MODE_AUTO
-
             else ->
                 ImageCapture.FLASH_MODE_OFF
         }

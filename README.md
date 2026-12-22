@@ -1,6 +1,10 @@
 # react-native-lite-camera
 
-Lite weight camera to take videos and photos on react native apps
+Lite weight camera to take videos and photos on react native apps.
+
+Uses CameraX on android without any js dependency
+
+iOS support is coming soon
 
 ## Installation
 
@@ -8,19 +12,67 @@ Lite weight camera to take videos and photos on react native apps
 ```sh
 npm install react-native-lite-camera
 ```
+or
+
+```
+yarn add react-native-lite-camera
+```
 
 
 ## Usage
 
 
 ```js
-import { LiteCameraView } from "react-native-lite-camera";
+import { useEffect, useRef, useState } from 'react';
+import { LiteCameraView, ensurePermission } from "react-native-lite-camera";
 
 // ...
+const [granted, setGranted] = useState();
 
-<LiteCameraView color="#32a852" />
+const cameraRef = useRef();
+
+useEffect(() => {
+  ensurePermission().then(setGranted);
+}, []);
+
+if (!granted) return null;
+
+return (
+  <View style={{ flex: 1 }}>
+    <LiteCameraView
+      ref={cameraRef}
+      style={{ flex: 1 }}
+      jpegQuality={70}
+      flash="auto"
+      facing="back"
+      resizeMode={'contain'}
+      active={true}
+      onCameraReady={() => {
+        console.log('onCameraReady called');
+      }}
+      onError={err => {
+        console.error('cam onError:', err);
+      }}
+    />
+
+    {/* snap a picture */}
+    <Button
+      title='Capture'
+      onPress={async () => {
+        const photo = await cameraRef.current.capture();
+        // do something with the photo
+      }} />
+  </View>
+);
 ```
 
+
+## TODO
+
+✅ Support Android
+🛑 Support iOS
+✅ Add feature for taking picture
+🛑 Add feature for taking video
 
 ## Contributing
 
